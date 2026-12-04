@@ -1,8 +1,10 @@
-from django.shortcuts import render, redirect
+from urllib.parse import urljoin
+from django.contrib import messages
 import requests
 from bs4 import BeautifulSoup
+from django.shortcuts import render, redirect
 from .models import Link
-from urllib.parse import urljoin
+
 
 def get_key(request):
     if not request.session.session_key:
@@ -30,8 +32,17 @@ def scrape(request):
                         address=link_address,
                         name=link_text,
                     )
+        except requests.exceptions.Timeout:
+            messages.error(request, "Connection timed out. Please try again.")
+
+        except requests.exceptions.ConnectionError:
+            messages.error(request, "Could not connect to the website. Check the URL.")
+
+        except requests.exceptions.HTTPError:
+            messages.error(request, "The website returned an HTTP error.")
+
         except requests.RequestException:
-            pass
+            messages.error(request, "Something went wrong while fetching the website.")
         return redirect('/')
 
     data = Link.objects.filter(session_key=key)
