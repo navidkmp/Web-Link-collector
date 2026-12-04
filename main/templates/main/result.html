@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Scraper | Link Collector</title>
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-
     <style>
         * {
             box-sizing: border-box;
@@ -264,11 +262,8 @@
         }
     </style>
 </head>
-
 <body>
-
 <div class="container">
-
     <!-- Header -->
     <div class="row">
         <div class="col-12">
@@ -277,79 +272,56 @@
             </div>
         </div>
     </div>
-
     <!-- Search Form -->
     <div class="row mb-4">
         <div class="col-12">
             <div class="form-actions">
-
                 <form method="POST" action="/" class="form-inline">
                     {% csrf_token %}
-
                     <div class="form-group">
-                        <input
-                            class="form-control"
-                            name="site"
-                            type="text"
-                            id="site"
-                            placeholder="e.g: google.com"
-                            required
-                        >
+                        <input class="form-control" name="site" type="text" id="site" placeholder="e.g: google.com" required>
                     </div>
-
                     <button class="btn btn-primary" type="submit">
                         Scrape
                     </button>
                 </form>
-
-                <a class="btn btn-warning btn-delete" href="/delete">
-                    Delete
-                </a>
-
+                <a class="btn btn-warning btn-delete" href="/delete"> Delete </a>
             </div>
         </div>
     </div>
-
     <!-- Results Table -->
     <div class="row">
         <div class="col-12 table-container">
-
             <table class="table table-dark table-striped">
                 <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Name</th>
-                        <th scope="col">Link</th>
-                    </tr>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Link</th>
+                </tr>
                 </thead>
-
                 <tbody>
-                    {% for link in data %}
-                        <tr>
-                            <td>{{ link.id }}</td>
-                            <td>{{ link.name }}</td>
-                            <td>{{ link.address }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="3" class="text-center">
-                                No links found.
-                            </td>
-                        </tr>
-                    {% endfor %}
+                {% for link in data %}
+                    <tr>
+                        <td>{{ link.id }}</td>
+                        <td>{{ link.name }}</td>
+                        <td><a href="{{ link.address }}" target="_blank">{{ link.address }}</a></td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No links found.
+                        </td>
+                    </tr>
+                {% endfor %}
                 </tbody>
             </table>
-
         </div>
     </div>
-
     <!-- Footer -->
     <footer class="footer">
-        Made with Python & Django by
-        <a href="https://github.com/navidkmp" target="_blank">NdevX</a>
+        Made with Python & Django by <a href="https://github.com/navidkmp" target="_blank">NdevX</a>
     </footer>
-
 </div>
-
 </body>
 </html>

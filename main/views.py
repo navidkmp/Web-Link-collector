@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 import requests
 from bs4 import BeautifulSoup
 from .models import Link
-
+from urllib.parse import urljoin
 
 def get_key(request):
     if not request.session.session_key:
@@ -24,6 +24,7 @@ def scrape(request):
                 link_address = link.get('href')
                 link_text = link.get_text(strip=True)
                 if link_address and link_text:
+                    link_address = urljoin(site, link_address)
                     Link.objects.create(
                         session_key=key,
                         address=link_address,
