@@ -1,3 +1,9 @@
+## Project Review
+
+  ![Home page](screenshots/web-link-collector.webp)
+
+---
+
 # 🕸️ Web Scraper
 
 A lightweight web scraping application built with **Python and Django**, designed to extract and present website data through a clean and intuitive interface.
@@ -41,9 +47,3 @@ python manage.py runserver
 ---
 
   Built by NdevX using Python & Django
-
----
-
-## Project Review
-
-  ![Home page](screenshots/web-link-collector.webp)
