@@ -41,3 +41,9 @@ python manage.py runserver
 ---
 
   Built by NdevX using Python & Django
+
+---
+
+## Project Review
+
+  ![Home page](screenshots/web-link-collector.png)
