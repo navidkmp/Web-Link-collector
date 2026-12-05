@@ -46,4 +46,4 @@ python manage.py runserver
 
 ## Project Review
 
-  ![Home page](screenshots/web-link-collector.png)
+  ![Home page](screenshots/web-link-collector.webp)
