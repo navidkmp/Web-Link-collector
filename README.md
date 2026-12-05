@@ -36,7 +36,7 @@ python manage.py runserver
 
 ## 💻 LIVE Demo
 
-**https://web-link-collector.onrender.com/**
+**https://ndevx-link-collector.onrender.com/**
 
 ---
 
