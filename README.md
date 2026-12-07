@@ -1,12 +1,12 @@
+# 🕸️ Web Scraper
+
+A lightweight web scraping application built with **Python and Django**, designed to extract and present website data through a clean and intuitive interface.
+
 ## Project Review
 
   ![Home page](screenshots/web-link-collector.webp)
 
 ---
-
-# 🕸️ Web Scraper
-
-A lightweight web scraping application built with **Python and Django**, designed to extract and present website data through a clean and intuitive interface.
 
 ## ✨ Features
 - Simple and intuitive user interface
